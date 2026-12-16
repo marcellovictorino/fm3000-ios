@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Known synthetic values in the public-key test fixture marked No private key"
+condition = "AND"
+regexes = ["^MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExFDHv53DzI4DUP3AYSI29GBRmFTloEFdlhI2zPt/PBgalE9m6Z1LV6oi87cCTvikczYolyh9iLXYbqSAahDtVg==$"]
+paths = ['''InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/secrets\.json$''']
+
+[[allowlists]]
+description = "Swift private-key type name matched as a secret in PhoneIdentity"
+condition = "AND"
+paths = ['''InfinitaryKit/Sources/InfinitaryKit/PhoneIdentity\.swift$''']
+regexes = ['''^P256\.Signing\.PrivateKey$''']
